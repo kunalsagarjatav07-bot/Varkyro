@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing · Varkyro</title><meta name="description" content="Simple pricing for Varkyro, the AI builder for apps and websites."><link rel="icon" href="/favicons/favicon.ico"><meta name="theme-color" content="#12161d"><style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#14171f;--muted:#5f6675;--line:#e3e6ee;--accent:#5aa9ff;--accent2:#7c5cff;--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--text:#e8ebf1;--muted:#98a1b2;--line:#2c3441;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(20px,calc((100% - 1120px)/2));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;gap:6px;margin-left:12px}
+.nav-links a{padding:7px 12px;border-radius:9px;font-size:14.5px;color:var(--muted)}
+.nav-links a:hover,.nav-links a.on{color:var(--text);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.cta{margin-left:auto;padding:9px 16px;border-radius:11px;font-weight:600;font-size:14.5px;color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 6px 18px rgba(124,92,255,.35)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:64px 0 28px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.03em}
+.hero p{margin:0 auto;max-width:620px;color:var(--muted);font-size:17px}
+.grad{background:linear-gradient(90deg,var(--accent2),var(--accent),#ff5c8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{padding:36px 20px 48px;text-align:center;color:var(--muted);font-size:13.5px}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:34px 0 22px}
+.plan{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.plan.pop{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--accent2),var(--accent),#ff5c8a) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:-12px;right:20px;font-size:12px;font-weight:700;color:#fff;padding:4px 12px;border-radius:99px;background:linear-gradient(135deg,var(--accent2),#ff5c8a)}
+.plan h3{margin:0;font-size:19px}.price{font-size:40px;font-weight:800;letter-spacing:-.03em}.price small{font-size:15px;font-weight:500;color:var(--muted)}
+.plan p{margin:0;color:var(--muted);font-size:14.5px}
+.plan ul{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:9px;font-size:14.5px}
+.plan li{display:flex;gap:9px}.plan li::before{content:"";flex:0 0 17px;height:17px;margin-top:2px;border-radius:50%;background:color-mix(in srgb,var(--accent) 22%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235aa9ff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.btn{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;padding:12px 16px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;color:var(--text);background:color-mix(in srgb,var(--accent) 14%,transparent);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.pop .btn{color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 8px 22px rgba(124,92,255,.35)}
+.note{max-width:760px;margin:6px auto 0;text-align:center;color:var(--muted);font-size:13.5px}
+#msg{max-width:760px;margin:16px auto 0;text-align:center;font-size:14.5px;min-height:22px}
+.ok{color:#16a34a}.err{color:#dc2626}
+.faq{max-width:760px;margin:44px auto 0}.faq h2{text-align:center;margin:0 0 14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--muted)}
+</style></head><body><header class="nav"><a class="brand" href="/"><img src="/favicons/app-icon.png" alt="Varkyro">Varkyro</a>
+<nav class="nav-links"><a href="/">Home</a><a href="/examples/">Examples</a><a href="/pricing/" class="on">Pricing</a></nav>
+<a class="cta" href="/">Start building</a></header>
+<main class="wrap"><section class="hero"><h1>Simple pricing, <span class="grad">built to scale</span></h1>
+<p>Start free. Upgrade when your ideas grow. Pay securely online with UPI, cards, net banking and wallets through Razorpay.</p></section>
+<section class="plans" id="plans"></section>
+<div id="msg" role="status" aria-live="polite"></div>
+<p class="note">Prices are in Indian rupees. AI usage by the selected model is billed through the user's Puter account.</p>
+<section class="faq"><h2>Questions</h2>
+<details><summary>How do I pay?</summary><p>Choose a plan and tap the button. A secure Razorpay window opens inside this page, where you pick UPI, card, net banking or a wallet.</p></details>
+<details><summary>Can I cancel anytime?</summary><p>Yes. Plans renew monthly and you can stop at any time.</p></details>
+<details><summary>What can I build?</summary><p>Websites, web apps, dashboards, stores, booking portals and more. Describe the idea in plain English and Varkyro builds it.</p></details></section></main>
+<footer>© 2026 Varkyro. All rights reserved.</footer>
+<script>
+/* ===== EDIT THESE ===== */
+var VARKYRO_PAY = {
+  RAZORPAY_KEY_ID: "rzp_test_REPLACE_ME",   // your Razorpay Key Id (test or live). Never put the Key Secret here.
+  ORDER_ENDPOINT:  "",                      // optional: your server URL that creates an order, returns {order_id}
+  VERIFY_ENDPOINT: "",                      // optional: your server URL that verifies the payment signature
+  CURRENCY: "INR",
+  COMPANY: "Varkyro",
+  LOGO: "/favicons/icon-512.png"
+};
+var PLANS = [
+  {id:"free",name:"Free",price:0,tag:"For trying ideas",cta:"Start free",feat:["Build apps and websites with AI","Free-tier AI models","Live preview","Publish to a public link"]},
+  {id:"pro",name:"Pro",price:999,tag:"For makers and freelancers",pop:true,cta:"Get Pro",feat:["Everything in Free","All 12 extra AI models","Priority builds","Custom domains","Code view and downloads"]},
+  {id:"business",name:"Business",price:2999,tag:"For teams and agencies",cta:"Get Business",feat:["Everything in Pro","Team workspaces","Unlimited projects","Advanced integrations","Priority support"]}
+];
+/* ====================== */
+var el=document.getElementById("plans"),msg=document.getElementById("msg");
+function inr(n){return "\u20B9"+n.toLocaleString("en-IN")}
+function say(t,c){msg.className=c||"";msg.textContent=t}
+PLANS.forEach(function(p){
+  var d=document.createElement("article");d.className="plan"+(p.pop?" pop":"");
+  d.innerHTML=(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.name+'</h3><div class="price">'+(p.price?inr(p.price)+'<small> / month</small>':'\u20B90')+'</div><p>'+p.tag+'</p><ul>'+p.feat.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul>';
+  var b=document.createElement("button");b.className="btn";b.type="button";b.textContent=p.cta;
+  b.onclick=function(){p.price?pay(p):location.href="/"};d.appendChild(b);el.appendChild(d);
+});
+function loadRzp(){return new Promise(function(ok,no){if(window.Razorpay)return ok();var s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=ok;s.onerror=function(){no(new Error("Could not load Razorpay. Check your connection."))};document.head.appendChild(s)})}
+function post(u,b){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error("Server error "+r.status);return r.json()})}
+async function pay(plan){
+  try{
+    if(!VARKYRO_PAY.RAZORPAY_KEY_ID||/REPLACE_ME/.test(VARKYRO_PAY.RAZORPAY_KEY_ID)){say("Payments are not switched on yet: add your Razorpay Key Id in this page (VARKYRO_PAY).","err");return}
+    say("Opening secure checkout...");await loadRzp();
+    var o={key:VARKYRO_PAY.RAZORPAY_KEY_ID,amount:plan.price*100,currency:VARKYRO_PAY.CURRENCY,name:VARKYRO_PAY.COMPANY,description:plan.name+" plan, monthly",image:VARKYRO_PAY.LOGO,theme:{color:"#7c5cff"},notes:{plan:plan.id}};
+    if(VARKYRO_PAY.ORDER_ENDPOINT){var ord=await post(VARKYRO_PAY.ORDER_ENDPOINT,{plan:plan.id,amount:plan.price*100,currency:VARKYRO_PAY.CURRENCY});o.order_id=ord.order_id}
+    o.handler=async function(r){
+      try{if(VARKYRO_PAY.VERIFY_ENDPOINT){var v=await post(VARKYRO_PAY.VERIFY_ENDPOINT,r);if(v&&v.ok===false)throw new Error("Verification failed")}
+        say("Payment successful. Thank you! Payment id: "+r.razorpay_payment_id,"ok")}catch(e){say("Payment received but could not be verified: "+e.message+". Keep this id: "+r.razorpay_payment_id,"err")}
+    };
+    o.modal={ondismiss:function(){say("Checkout closed.")}};
+    var rz=new window.Razorpay(o);rz.on("payment.failed",function(e){say("Payment failed: "+((e.error&&e.error.description)||"please try again"),"err")});rz.open();
+  }catch(e){say(e.message||"Something went wrong.","err")}
+}
+</script></body></html>

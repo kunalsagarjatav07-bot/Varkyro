@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live examples · Varkyro</title><meta name="description" content="Premium live examples of apps and websites you can build with Varkyro."><link rel="icon" href="/favicons/favicon.ico"><meta name="theme-color" content="#12161d"><style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#14171f;--muted:#5f6675;--line:#e3e6ee;--accent:#5aa9ff;--accent2:#7c5cff;--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--text:#e8ebf1;--muted:#98a1b2;--line:#2c3441;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(20px,calc((100% - 1120px)/2));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;gap:6px;margin-left:12px}
+.nav-links a{padding:7px 12px;border-radius:9px;font-size:14.5px;color:var(--muted)}
+.nav-links a:hover,.nav-links a.on{color:var(--text);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.cta{margin-left:auto;padding:9px 16px;border-radius:11px;font-weight:600;font-size:14.5px;color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 6px 18px rgba(124,92,255,.35)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:64px 0 28px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.03em}
+.hero p{margin:0 auto;max-width:620px;color:var(--muted);font-size:17px}
+.grad{background:linear-gradient(90deg,var(--accent2),var(--accent),#ff5c8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{padding:36px 20px 48px;text-align:center;color:var(--muted);font-size:13.5px}
+
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:7px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on,.chip:hover{color:var(--text);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.rows{margin:26px 0 8px;display:grid;gap:16px}
+.vp{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tr{display:flex;gap:16px;width:max-content;animation:slide 60s linear infinite}
+.tr.rev{animation-direction:reverse;animation-duration:70s}
+.vp:hover .tr{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 8px))}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:34px 0 20px}
+.card{flex:0 0 250px;position:relative;display:flex;flex-direction:column;gap:7px;padding:12px;text-align:left;font:inherit;color:var(--text);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.grid .card{flex:initial}
+.card:hover{transform:translateY(-4px)}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:17px;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,var(--a),var(--b),var(--a));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.win{display:block;border-radius:11px;overflow:hidden;border:1px solid rgba(0,0,0,.08);background:var(--bg0)}
+.bar{display:flex;align-items:center;gap:5px;padding:6px 8px;background:rgba(0,0,0,.05)}
+.bar i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.2)}
+.url{margin-left:4px;flex:1;font-size:10px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:.06em;color:#16a34a}
+.live b{width:6px;height:6px;border-radius:50%;background:#16a34a;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.scr{display:flex;flex-direction:column;gap:7px;padding:9px;height:128px}
+.hero2{position:relative;display:block;height:50px;border-radius:7px;background:linear-gradient(110deg,var(--a),var(--b));overflow:hidden;box-shadow:0 4px 10px color-mix(in srgb,var(--a) 35%,transparent)}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 3.4s ease-in-out infinite}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+.l1,.l2,.l3{position:absolute;left:9px;display:block;border-radius:3px;background:rgba(255,255,255,.92)}
+.l1{top:10px;width:46%;height:7px}.l2{top:22px;width:30%;height:5px;opacity:.65}.l3{top:34px;width:26px;height:8px;border-radius:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1}
+.tile{position:relative;display:block;border-radius:6px;background:#fff;border:1px solid rgba(0,0,0,.07);overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(120deg,color-mix(in srgb,var(--a) 28%,#fff),color-mix(in srgb,var(--b) 22%,#fff))}
+.tile::after{content:"";position:absolute;right:5px;bottom:5px;width:15px;height:6px;border-radius:6px;background:var(--a);animation:price 3.6s ease-in-out infinite;transform-origin:right}
+@keyframes price{50%{transform:scaleX(1.5)}}
+.load{display:block;height:5px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden}
+.load span{display:block;height:100%;width:40%;border-radius:3px;background:var(--a);animation:ld 2.6s ease-in-out infinite}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:3px}
+.nm{font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+.ct{flex-shrink:0;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;color:var(--a);background:color-mix(in srgb,var(--a) 13%,transparent)}
+.tg{font-size:13px;color:var(--muted);min-height:36px}
+.st{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.st b{width:6px;height:6px;border-radius:50%;background:var(--a);animation:pulse 1.8s ease-in-out infinite}
+.use{font-size:12.5px;font-weight:700;color:var(--a)}
+@media (prefers-reduced-motion:reduce){.tr,.hero2::after,.live b,.tile::after,.load span,.st b{animation:none}.vp{overflow-x:auto}}
+</style></head><body><header class="nav"><a class="brand" href="/"><img src="/favicons/app-icon.png" alt="Varkyro">Varkyro</a>
+<nav class="nav-links"><a href="/">Home</a><a href="/examples/" class="on">Examples</a><a href="/pricing/">Pricing</a></nav>
+<a class="cta" href="/">Start building</a></header>
+<main class="wrap"><section class="hero"><h1>Build anything. <span class="grad">See it live.</span></h1>
+<p>Tap any example to start from it. Varkyro writes the whole app for you from a single prompt.</p>
+<div class="chips" id="chips"></div></section>
+<section class="rows"><div class="vp"><div class="tr" id="r1"></div></div><div class="vp"><div class="tr rev" id="r2"></div></div></section>
+<section class="grid" id="grid"></section></main>
+<footer>© 2026 Varkyro. Examples are original designs inspired by popular product styles.</footer>
+<script>
+var CARDS=[
+ {n:"Codehub",c:"Developer",t:"Repos, pull requests and code review",u:"codehub.app",a:"#6e5494",b:"#24292f",bg:"#f1eef7",p:"Build a code hosting platform with repositories, file browser, pull requests, issues and a profile page"},
+ {n:"Searchly",c:"Search",t:"A clean, fast search engine home",u:"searchly.app",a:"#4285f4",b:"#ea4335",bg:"#eef4ff",p:"Build a search engine homepage with a big search box, suggestions, result cards and image tabs"},
+ {n:"Officely",c:"Productivity",t:"Docs, sheets and slides in one place",u:"officely.app",a:"#0f6cbd",b:"#d83b01",bg:"#eaf3fb",p:"Build an online office suite with a document editor, spreadsheet grid and slide deck maker"},
+ {n:"Cartly",c:"Marketplace",t:"Everything store with cart and checkout",u:"cartly.app",a:"#ff9f1c",b:"#232f3e",bg:"#f7f3ea",p:"Build a full online marketplace with a product grid, search, categories, a cart and checkout"},
+ {n:"Styleverse",c:"Fashion",t:"Trend-led fashion shop with lookbooks",u:"styleverse.app",a:"#ff3f6c",b:"#3e4152",bg:"#fff1f4",p:"Build a fashion store with a lookbook hero, size filters, wishlist and a smooth cart"},
+ {n:"Shopwave",c:"Deals",t:"Daily deals and electronics",u:"shopwave.app",a:"#2874f0",b:"#ffe500",bg:"#eef4ff",p:"Build a deals and electronics store with flash sale timers, price drop badges and compare"},
+ {n:"Bazaarly",c:"Social shop",t:"Sell from your phone, share anywhere",u:"bazaarly.app",a:"#9f2089",b:"#f43397",bg:"#fdf0fa",p:"Build a social commerce app where resellers list products and share catalog links on chat apps"},
+ {n:"Lumio",c:"AI builder",t:"Describe it, watch it get built",u:"lumio.app",a:"#7c5cff",b:"#ff5c8a",bg:"#f4f1ff",p:"Build an AI app builder landing page with a prompt box, live preview and pricing"},
+ {n:"Vector",c:"UI generator",t:"Prompt to polished interface",u:"vector.app",a:"#111111",b:"#6b7280",bg:"#f3f4f6",p:"Build a UI generator with a prompt input, component gallery and copy code button"},
+ {n:"Railgo",c:"Travel",t:"Train search, seats and PNR status",u:"railgo.app",a:"#1e40af",b:"#f59e0b",bg:"#eff4ff",p:"Build a railway ticket booking portal with station search, train list, seat selection, passenger form and PNR status"},
+ {n:"Foodly",c:"Food",t:"Order food with live tracking",u:"foodly.app",a:"#e23744",b:"#2d2d2d",bg:"#fff1f2",p:"Build a food delivery app with restaurant list, menu, cart, UPI checkout and live order tracking"},
+ {n:"Zero",c:"Blank canvas",t:"Start from nothing, ship in minutes",u:"zero.app",a:"#0ea5a4",b:"#0f172a",bg:"#ecfeff",p:"Build a minimal blank-canvas app starter with a clean dashboard, auth and settings"}
+];
+var live=["2.4k","1.8k","3.1k","950","5.6k","4.2k","1.1k","2.9k","3.8k","1.6k","2.2k","1.3k"];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function card(c,i,hide){return '<a class="card" href="/?prompt='+encodeURIComponent(c.p)+'"'+(hide?' aria-hidden="true" tabindex="-1"':'')+' style="--a:'+c.a+';--b:'+c.b+';--bg0:'+c.bg+'" data-c="'+esc(c.c)+'"><span class="win"><span class="bar"><i></i><i></i><i></i><span class="url">'+esc(c.u)+'</span><span class="live"><b></b>LIVE</span></span><span class="scr"><span class="hero2"><span class="l1"></span><span class="l2"></span><span class="l3"></span></span><span class="tiles"><span class="tile"></span><span class="tile"></span><span class="tile"></span></span><span class="load"><span></span></span></span></span><span class="meta"><span class="nm">'+esc(c.n)+'</span><span class="ct">'+esc(c.c)+'</span></span><span class="tg">'+esc(c.t)+'</span><span class="st"><b></b>'+live[i%live.length]+' building now<span class="use" style="margin-left:auto">Use this \u2192</span></span></a>'}
+function fill(id,list,off){var h="";list.forEach(function(c,i){h+=card(c,i+off,false)});list.forEach(function(c,i){h+=card(c,i+off,true)});document.getElementById(id).innerHTML=h}
+fill("r1",CARDS.slice(0,6),0);fill("r2",CARDS.slice(6),6);
+var cats=["All"].concat(CARDS.map(function(c){return c.c}));
+var chips=document.getElementById("chips"),grid=document.getElementById("grid");
+function show(cat){grid.innerHTML=CARDS.map(function(c,i){return (cat==="All"||c.c===cat)?card(c,i,false):""}).join("");
+  [].forEach.call(chips.children,function(b){b.classList.toggle("on",b.textContent===cat)})}
+cats.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.onclick=function(){show(c)};chips.appendChild(b)});
+show("All");
+</script></body></html>

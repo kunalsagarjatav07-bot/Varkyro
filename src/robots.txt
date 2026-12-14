@@ -1,0 +1,139 @@
+# ============================================================================
+# Varkyro - Robots.txt
+# ============================================================================
+# This file controls how search engine crawlers and AI indexing bots access
+# the Varkyro platform.
+#
+# Copyright (c) 2026 Varkyro.
+# Website: https://varkyro.com
+# Version: 1.0
+# ============================================================================
+
+User-agent: *
+Allow: /
+
+# ============================================================================
+# Authentication
+# ============================================================================
+Disallow: /login/
+Disallow: /signup/
+Disallow: /logout/
+Disallow: /forgot-password/
+Disallow: /reset-password/
+Disallow: /verify-email/
+Disallow: /auth/
+
+# ============================================================================
+# User Dashboard
+# ============================================================================
+Disallow: /dashboard/
+Disallow: /dashboard/*
+Disallow: /account/
+Disallow: /profile/
+Disallow: /settings/
+Disallow: /preferences/
+
+# ============================================================================
+# API
+# ============================================================================
+Disallow: /api/
+Disallow: /api/*
+Disallow: /v1/
+Disallow: /v2/
+Disallow: /graphql/
+Disallow: /webhooks/
+
+# ============================================================================
+# Email Services
+# ============================================================================
+Disallow: /email/
+Disallow: /smtp/
+Disallow: /mail/
+Disallow: /templates/
+Disallow: /campaigns/
+Disallow: /contacts/
+Disallow: /segments/
+
+# ============================================================================
+# Domains
+# ============================================================================
+Disallow: /domains/
+Disallow: /dns/
+Disallow: /verification/
+
+# ============================================================================
+# Billing
+# ============================================================================
+Disallow: /billing/
+Disallow: /payments/
+Disallow: /subscription/
+Disallow: /plans/
+Disallow: /checkout/
+Disallow: /invoice/
+
+# ============================================================================
+# Team & Admin
+# ============================================================================
+Disallow: /admin/
+Disallow: /team/
+Disallow: /organization/
+Disallow: /internal/
+Disallow: /staff/
+
+# ============================================================================
+# Analytics
+# ============================================================================
+Disallow: /analytics/
+Disallow: /reports/
+Disallow: /logs/
+Disallow: /activity/
+
+# ============================================================================
+# Development
+# ============================================================================
+Disallow: /.git/
+Disallow: /.github/
+Disallow: /.well-known/private/
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /private/
+Disallow: /temp/
+Disallow: /cache/
+Disallow: /backup/
+Disallow: /backups/
+
+# ============================================================================
+# Public Pages
+# ============================================================================
+Allow: /
+Allow: /about
+Allow: /pricing
+Allow: /features
+Allow: /blog
+Allow: /docs
+Allow: /documentation
+Allow: /contact
+Allow: /careers
+Allow: /status
+Allow: /security
+Allow: /privacy
+Allow: /terms
+
+# ============================================================================
+# Crawl Settings
+# ============================================================================
+Crawl-delay: 2
+
+# ============================================================================
+# Sitemap
+# ============================================================================
+Sitemap: https://varkyro.com/sitemap.xml
+
+# ============================================================================
+# Host
+# ============================================================================
+Host: https://varkyro.com
+
+# ============================================================================
+# End of robots.txt
+# ============================================================================
